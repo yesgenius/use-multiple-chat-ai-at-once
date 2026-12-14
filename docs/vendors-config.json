@@ -1,5 +1,5 @@
 {
-  "version": "20261125160836",
+  "version": "20261214074539",
   "vendors": [
     {
       "key": "chatgpt",
@@ -29,7 +29,32 @@
       "newChatUrl": "https://claude.ai/new",
       "maxTextSize": 4095,
       "sendButtonSelector": "button[data-testid=\"chat-input-send\"]",
+      "sendDispatch": "element-click",
       "userMessageSelector": "[data-testid=\"user-message\"]"
+    },
+    {
+      "key": "copilot",
+      "index": 3,
+      "label": "Copilot",
+      "newChatUrl": "https://copilot.com/chat",
+      "maxTextSize": 10240,
+      "inputSelector": "#m365-chat-editor-target-element",
+      "sendButtonSelector": "button.fai-SendButton",
+      "userMessageSelector": ".fai-UserMessage__message",
+      "uploadUrlPattern": [
+        "createUploadSession",
+        "/uploadSession?",
+        "/UploadFile"
+      ],
+      "readyActions": [
+        {
+          "type": "waitForElement",
+          "params": {
+            "selector": "input[type=\"file\"]",
+            "timeout": 5000
+          }
+        }
+      ]
     },
     {
       "key": "gigachat",
@@ -48,6 +73,26 @@
           "params": {
             "selector": "input[type=\"file\"]",
             "timeout": 10000
+          }
+        }
+      ]
+    },
+    {
+      "key": "kimi",
+      "index": 9,
+      "label": "Kimi",
+      "newChatUrl": "https://www.kimi.ai",
+      "maxTextSize": 4000,
+      "sendButtonSelector": "div.send-button-container",
+      "userMessageSelector": ".chat-content-item-user",
+      "uploadUrlPattern": [
+        "/apiv2-files/file/upload"
+      ],
+      "sendActions": [
+        {
+          "type": "wait",
+          "params": {
+            "duration": 1000
           }
         }
       ]
