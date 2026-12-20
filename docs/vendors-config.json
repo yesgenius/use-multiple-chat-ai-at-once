@@ -1,5 +1,5 @@
 {
-  "version": "20261214074539",
+  "version": "20261220193536",
   "vendors": [
     {
       "key": "chatgpt",
@@ -38,9 +38,10 @@
       "label": "Copilot",
       "newChatUrl": "https://copilot.com/chat",
       "maxTextSize": 10240,
-      "inputSelector": "#m365-chat-editor-target-element",
-      "sendButtonSelector": "button.fai-SendButton",
-      "userMessageSelector": ".fai-UserMessage__message",
+      "inputSelector": ":is([data-chat-input-root], [data-chat-input-pill]) [role=\"textbox\"][contenteditable=\"true\"]",
+      "sendButtonSelector": "[data-composer-send-slot] button",
+      "fileInputSelector": "#upload-file-button",
+      "userMessageSelector": "[data-testid=\"chatQuestion\"] [data-testid=\"chatOutput\"]",
       "uploadUrlPattern": [
         "createUploadSession",
         "/uploadSession?",
@@ -50,8 +51,8 @@
         {
           "type": "waitForElement",
           "params": {
-            "selector": "input[type=\"file\"]",
-            "timeout": 5000
+            "selector": "#upload-file-button",
+            "timeout": 10000
           }
         }
       ]
